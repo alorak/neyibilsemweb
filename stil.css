@@ -62,6 +62,30 @@ h1{font-size:clamp(32px,3.7vw,46px);line-height:1.08;text-wrap:balance}
 .yas h3{font-size:28px}
 .yas p{margin-top:4px;max-width:19em}
 
+/* öteki oyunlar */
+.oyunlar{background:#c8efdf}
+.oyunlar .ic{display:grid;gap:clamp(36px,5vw,60px)}
+.oyunlar .tanit{align-items:flex-end}
+.oyunlar .tanit h2{flex-basis:380px}
+.oyunlar .tanit p{font-size:20px}
+.liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,56px) clamp(32px,4vw,48px)}
+.liste article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:26px}
+.liste article>img{grid-row:1/-1;align-self:center;width:100%;border-radius:clamp(16px,2vw,26px);box-shadow:0 6px 0 #0003}
+.liste article>div{grid-area:2/2}
+.liste dl{grid-area:3/2;margin:0}
+.liste h3{display:flex;align-items:center;gap:10px;font-size:28px}
+.liste h3 img{width:52px;height:52px}
+.liste .kunye{margin:4px 0 0}
+.liste dt{font-weight:800;margin-top:10px}
+.liste dd{margin:0}
+@media (max-width:1080px){ /* başlık üstte, görsel ve mini oyunlar yan yana */
+.liste{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.liste article{grid-template:auto auto/minmax(0,1fr) minmax(0,1.15fr);gap:14px 18px;max-width:560px}
+.liste article>div{grid-area:1/1/2/-1}
+.liste article>img{grid-area:2/1;align-self:start}
+.liste dl{grid-area:2/2;font-size:17px;line-height:1.35}
+.liste dt:first-child{margin-top:0}}
+
 /* ipucu */
 .ipucu{padding-bottom:0}
 .ipucu .ic{display:flex;flex-wrap:wrap-reverse;align-items:center;gap:48px clamp(40px,6vw,88px)}
@@ -88,9 +112,9 @@ figcaption{margin-top:14px;font-size:16px;color:#d5dbe9}
 .etkinlik .tanit h2{flex-basis:380px}
 .etkinlik .tanit p{font-size:20px}
 .yamalar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:22px}
-article{background:var(--krem);border-radius:26px;padding:12px;box-shadow:0 6px 0 #0003}
-article div{height:100%;border:3px dashed #c99a4b;border-radius:17px;padding:20px 22px 24px}
-article h3{font-size:26px}
+.yamalar article{background:var(--krem);border-radius:26px;padding:12px;box-shadow:0 6px 0 #0003}
+.yamalar div{height:100%;border:3px dashed #c99a4b;border-radius:17px;padding:20px 22px 24px}
+.yamalar h3{font-size:26px}
 .kunye{margin:4px 0 12px;font-weight:700;color:var(--koyu)}
 
 /* gizlilik */
@@ -111,5 +135,5 @@ footer{background:#1d5228;color:var(--krem);padding-top:40px;padding-bottom:48px
 footer .ic{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 56px}
 footer p{flex:1 1 320px;max-width:44em}
 
-@media (max-width:360px){.baglar{gap:0 9px}}
+@media (max-width:360px){.baglar{gap:0 8px}.baglar a{font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.goz{animation:none}}
