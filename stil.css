@@ -69,22 +69,35 @@ h1{font-size:clamp(32px,3.7vw,46px);line-height:1.08;text-wrap:balance}
 .oyunlar .tanit h2{flex-basis:380px}
 .oyunlar .tanit p{font-size:20px}
 .liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,56px) clamp(32px,4vw,48px)}
-.liste article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:26px}
-.liste article>img{grid-row:1/-1;align-self:center;width:100%;border-radius:clamp(16px,2vw,26px);box-shadow:0 6px 0 #0003}
-.liste article>div{grid-area:2/2}
-.liste dl{grid-area:3/2;margin:0}
-.liste h3{display:flex;align-items:center;gap:10px;font-size:28px}
-.liste h3 img{width:52px;height:52px}
+.liste article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:26px;align-items:start}
+.liste article>img{grid-row:1/-1;width:100%;border-radius:clamp(16px,2vw,26px);box-shadow:0 6px 0 #0003}
+.liste article>div{grid-area:1/2}
+.liste dl{grid-area:2/2;margin:0}
+.liste h3{display:flex;flex-direction:column;gap:10px;font-size:28px}
+.liste h3 img{width:100%;border-radius:18px}
 .liste .kunye{margin:4px 0 0}
 .liste dt{font-weight:800;margin-top:10px}
 .liste dd{margin:0}
 @media (max-width:1080px){ /* başlık üstte, görsel ve mini oyunlar yan yana */
 .liste{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
 .liste article{grid-template:auto auto/minmax(0,1fr) minmax(0,1.15fr);gap:14px 18px;max-width:560px}
-.liste article>div{grid-area:1/1/2/-1}
+.liste article>div{grid-area:1/1/2/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:18px;align-items:center}
+.liste h3{display:contents}.liste h3 img{grid-row:1/3}.liste h3 span{align-self:end;font-size:26px}.liste .kunye{align-self:start}
 .liste article>img{grid-area:2/1;align-self:start}
 .liste dl{grid-area:2/2;font-size:17px;line-height:1.35}
 .liste dt:first-child{margin-top:0}}
+
+/* günlük program */
+.gunluk{background:var(--cim);color:var(--krem)}
+.gunluk .ic{display:grid;gap:clamp(28px,4vw,44px)}
+.gunluk .tanit{align-items:flex-end}
+.gunluk .tanit h2{flex-basis:380px}
+.gunluk .tanit p{font-size:20px}
+.gunluk picture img{width:100%;border-radius:clamp(20px,2.4vw,32px);box-shadow:0 8px 0 #0003}
+.gunluk ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,4vw,48px);text-align:center}
+.gunluk h3{font-size:26px;color:var(--sari)}
+.gunluk li p{margin:4px auto 0;max-width:19em}
+@media (max-width:640px){.gunluk picture img{max-width:320px;margin:0 auto}.gunluk ol{grid-template-columns:1fr;text-align:left}.gunluk li p{margin-left:0;max-width:none}}
 
 /* ipucu */
 .ipucu{padding-bottom:0}
